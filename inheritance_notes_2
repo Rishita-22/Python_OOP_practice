@@ -1,0 +1,380 @@
+real life single inhertiance example 
+_________________________________________
+
+# Parent class
+class Person:
+    def __init__(self, name, age):
+        self._name = name       # Protected variable (by convention)
+        self._age = age
+        print("Person constructor called")
+    # Setter methods
+    def set_name(self, name):
+        self._name = name
+
+    def set_age(self, age):
+        self._age = age
+
+    # Getter methods
+    def get_name(self):
+        return self._name
+
+    def get_age(self):
+        return self._age
+
+    # Extra method
+    def show_info(self):
+        print(f"Name: {self._name}, Age: {self._age}")
+
+# Child class
+class Student(Person):
+    def __init__(self, name, age, roll, course):
+        super().__init__(name, age)  # Call constructor of Person
+        self._roll = roll
+        self._course = course
+        print("Student constructor called")
+
+    # Setter methods
+    def set_roll(self, roll):
+        self._roll = roll
+
+    def set_course(self, course):
+        self._course = course
+
+    # Getter methods
+    def get_roll(self):
+        return self._roll
+
+    def get_course(self):
+        return self._course
+
+    # Extra method
+    def show_student_info(self):
+        self.show_info()  # Reuse parent method
+        print(f"Roll: {self._roll}, Course: {self._course}")
+
+# Create object of Student
+s1 = Student("Rahul", 20, 101, "B.Tech")
+s1.show_student_info()
+
+# Modify values using setters
+s1.set_name("Ravi")
+s1.set_age(21)
+s1.set_roll(102)
+s1.set_course("MCA")
+
+print("\nAfter update:")
+s1.show_student_info()
+
+https://chatgpt.com/share/687fbfee-c8bc-8008-aa2d-ade71a92cf1a
+
+
+
+mro
+________
+MRO (Method Resolution Order) is the order in which Python looks for a method or attribute in a hierarchy of classes when you call a method on an object.
+
+It is especially important in multiple inheritance scenarios, where a class can inherit from more than one class.
+
+
+class A:
+    def show(self):
+        print("A")
+
+class B(A):
+    def show(self):
+        print("B")
+
+class C(A):
+    def show(self):
+        print("C")
+
+class D(B, C):
+    pass
+
+d = D()
+d.show()
+
+
+
+
+class A:
+    def show(self):
+        print("A")
+
+class B(A):
+    def show(self):
+        print("B")
+
+class C(A):
+    def show(self):
+        print("C")
+
+class D(C,B):
+    pass
+
+d = D()
+d.show()
+print(D.mro())
+
+
+o/P:
+C
+[<class '__main__.D'>, <class '__main__.C'>, <class '__main__.B'>, <class '__main__.A'>, <class 'object'>]
+
+
+
+class A:
+	print("A static block")
+	def __init__(self):
+		self.x=10
+		print("A constructor")
+	def __del__(self):          # destructor of class a , when called shows the print statement meaning the class a is destroyed 
+		print("A destructor ")
+	
+class B(A):
+	print("B static block")
+	def __init__(self):
+		self.y=20
+		super().__init__()
+		print("B constructor")
+	def __del__(self):
+		super().__del__()
+		print("B destructor ",self.x)
+	
+ob=B()
+print(ob.__dict__)
+help(D)
+
+class D(C, B)
+ |  Method resolution order:
+ |      D
+ |      C
+ |      B
+ |      A
+ |      builtins.object
+ |
+ |  Methods inherited from C:
+ |
+ |  show(self)
+ |
+ |  ----------------------------------------------------------------------
+ |  Data descriptors inherited from A:
+ |
+ |  __dict__
+ |      dictionary for instance variables
+ |
+ |  __weakref__
+ |      list of weak references to the object # re defined for every objects
+
+
+
+
+
+
+
+class A:
+    def show(self):
+        print("A")
+
+class B(A):
+    def show(self):
+        print("B")
+
+class C(A):
+    def show(self):
+        print("C")
+
+class D(B, C):
+   def show(self):
+   		print("D")
+
+ob=D()
+ob.show()
+
+
+o/P:
+D
+
+
+
+
+
+
+
+
+
+class A:
+    def show(self):
+        print("A")
+
+class B(A):
+    def show(self):
+        super().show()
+        print("B")
+
+class C(A):
+    def show(self):
+       
+        super().show()
+         print("C")
+
+class D(C,B):
+   def show(self):
+   		
+   		
+   		super().show()
+   		print("D")
+
+ob=D()
+ob.show()
+
+
+o/P;
+A
+B
+C
+D
+
+
+
+
+
+
+
+class A:
+    def __init__(self):
+    	print("hi")
+    	self.x=10
+class B(A):
+   def __init__(self):
+
+   		super().__init__()
+   		print(self.x)
+   		self.x=20
+ob=B()
+print(ob.__dict__)
+
+o/P;
+hi
+10
+{'x': 20}
+
+
+
+
+class A:
+    @classmethod
+    def show(cls):
+    	print("show class function")
+    @staticmethod
+    def disp():
+    	print("disp static method")
+class B(A):
+  pass
+B.show()
+B.disp()
+
+
+o/p:
+show class function
+disp static method
+
+
+
+
+Polymorphism in Python
+Definition:
+Polymorphism means "many forms". In Python (and OOP in general), polymorphism allows objects of different classes to be treated as objects of a common superclass.
+
+🔹 Types of Polymorphism in Python
+
+
+       - Duck Typing (Dynamic Typing)
+
+       - Method Overriding (Runtime Polymorphism)
+
+       - Function Overloading (Not supported natively in Python)
+
+       - Operator Overloading 
+
+
+
+```````````````````` 1.  Duck Typing (Dynamic Typing) `````````````````````````
+
+
+If it looks like a duck and quacks like a duck, it's a duck.
+
+class Dog:
+    def sound(self):
+        print("Bark")
+
+class Cat:
+    def sound(self):
+        print("Meow")
+
+def make_sound(animal):
+    animal.sound()
+
+d = Dog()
+c = Cat()
+
+make_sound(d)  # Bark
+make_sound(c)  # Meow
+
+
+````````````````````` 2. Method Overriding (Runtime Polymorphism) `````````````````````````
+Subclass redefines a method of the parent class.
+
+child not statify parent method implentation .
+
+
+class Parent:
+	def property(self):
+		print("money+car+gold")
+	def marry(self):
+		print("mama")
+class Child(Parent):
+	def marry(self):
+		print("riya")
+c=Child()
+c.property()
+c.marry()
+
+
+o/p:
+money+car+glod
+riya
+
+
+
+class Animal:
+    def speak(self):
+        print("Animal speaks")
+
+class Dog(Animal):
+    def speak(self):
+        print("Dog barks")
+
+class Cat(Animal):
+    def speak(self):
+        print("Cat meows")
+
+a = Animal()
+d = Dog()
+c = Cat()
+
+a.speak()  # Animal speaks
+d.speak()  # Dog barks
+c.speak()  # Cat meows
+
+
+
+o/p:Animal speaks 
+    Dog barks
+    Cat meows
+
+
+
+
+
+

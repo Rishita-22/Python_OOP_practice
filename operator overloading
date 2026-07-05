@@ -1,0 +1,381 @@
+operator overloading
+_______
+interpeter know how to add 2 number , ex- 5 + 6 (addition of 2 integers)
+                      add 2 real number , ex- 2.3 + 4.1 (addition of 2 floats)
+
+
+interpeter not working  operator in userdefined datatype. # But Python does NOT know how to add user-defined objects 
+                                                            (classes).
+                                                            So we teach the interpreter what +, -, <, etc. mean for our class.
+                                                            This teaching is done using magic methods (dunder methods).
+
+
+class Mycomplex:
+	def __init__(self,r,i):
+		self.r=r
+		self.i=i
+	def show(self):
+		print(self.r,"+",self.i,"i")
+c1=Mycomplex(2,3)
+c2=Mycomplex(3,4)
+c3=Mycomplex(0,0)
+#c3=c1+c2
+c3.r=c1.r+c2.r
+c3.i=c1.i+c2.i
+c1.show()
+c2.show()
+c3.show()
+
+C:\Users\HP\Desktop>py test.py
+2 + 3 i
+3 + 4 i
+5 + 7 i
+
+
+
+
+
+class Mycomplex:
+	def __init__(self,r,i):
+		self.__r=r
+		self.__i=i
+	def show(self):
+		print(self._r,"+",self._i,"i")  # 'Mycomplex' object has no attribute '_r' or '_s'
+c1=Mycomplex(2,3)
+c2=Mycomplex(3,4)
+c3=Mycomplex(0,0)
+#c3=c1+c2  error
+#c3._r=c1.r+c2._r error
+#c3._i=c1.i+c2._i  error
+c1.show()
+c2.show()
+c3.show()
+
+
+o/p:
+error
+
+
+
+
+class Mycomplex:
+	def __init__(self,r,i):
+		self.__r=r
+		self.__i=i
+	def show(self):
+		print(self._r,"+",self._i,"i")
+	def __add__(self,c2):
+		c3=Mycomplex(0,0)
+		c3._r=self.r+c2._r  # 'Mycomplex' object has no attribute r (self.r :- wrong , self.__r :- right)
+		c3._i=self.i+c2._i
+		return c3
+c1=Mycomplex(2,3)
+c2=Mycomplex(3,4)
+c3=c1+c2  #c1.add(c2)
+c1.show()
+c2.show()
+c3.show()
+
+
+o/p:
+error
+
+
+
+class Mycomplex:
+    def __init__(self,r,i):
+        self.__r=r
+        self.__i=i
+    def show(self):
+        print(self._r,"+",self._i,"i")
+    def __sub__(self,c2):
+        c3=Mycomplex(0,0)
+        c3._r=self.r-c2._r  # 'Mycomplex' object has no attribute r (self.r :- wrong , self.__r :- right)
+        c3._i=self.i-c2._i
+        return c3
+c1=Mycomplex(2,3)
+c2=Mycomplex(3,4)
+c3=c1-c2  #c1.sub(c2)
+c1.show()
+c2.show()
+c3.show()
+
+
+o/p:
+error
+
+
+
+_________________________________________________________________________________________
+
+Operator	Magic Method
+
++	add(self, other)
+–	sub(self, other)
+*	mul(self, other)
+/	true div(self, other)
+//	floor div(self, other)
+%	mod(self, other)
+**	pow(self, other)
+>>	rshift(self, other)
+<<	lshift(self, other)
+&	and(self, other)
+|	or(self, other)
+^	xor(self, other)     a=5  b=6 
+                        101
+                        110
+                         0 1 1
+
+Comparison Operators:
+
+Operator	Magic Method
+<	lt(self, other)
+> 	gt(self, other)
+<=	le(self, other)
+>=	ge(self, other)
+==	eq(self, other)
+!=	ne(self, other)
+
+
+Assignment Operators:
+
+Operator	Magic Method
+-=	isub(self, other)
++=	iadd(self, other)
+*=	imul(self, other)
+/=	idiv(self, other)
+//=	ifloordiv(self, other)
+%=	imod(self, other)
+**=	ipow(self, other)
+>>=	irshift(self, other)
+<<=	ilshift(self, other)
+&=	iand(self, other)
+|=	ior(self, other)
+^=	ixor(self, other)
+
+
+Unary Operators:
+
+Operator	Magic Method
+–	neg(self)
++	pos(self)
+~	invert(self)
+
+
+
+
+
+
+lessthan operator overloading :-
+
+class Mycomplex:
+    def __init__(self, r, i):
+        self.__r = r
+        self.__i = i
+
+    def show(self):
+        print(self.__r, "+", self.__i, "i")
+
+    def __lt__(self, c2):   #  magic method __lt__(self, other) used
+
+        if self.__r < c2.__r and self.__i < c2.__i:
+            return True
+        else:
+            return False
+
+c1 = Mycomplex(2,3)
+c2 = Mycomplex(3,4)
+
+print(c1 < c2)   # True
+
+
+
+
+
+
+class Test:
+    def __init__(self):
+        self.x=10
+        self.y=12.34
+    def __str__(self):
+        return '{self.x} {self.y}'.format(self=self)
+t=Test()
+print(t)
+
+o/p : 10 12.34
+
+
+
+_____________________________________________________________________
+
+🔹 BIT 1: Complex class
+_____________________________________________________________________
+
+Topic: __init__, __str__, __repr__ (object representation)
+
+"""
+class Complex:
+ 
+    # Constructor
+    def __init__(self, real, imag):
+        self.real = real
+        self.imag = imag
+"""
+
+
+"""
+
+    # For call to repr(). Prints object's information
+    def __repr__(self):
+        return 'Rational(%s, %s)' % (self.real, self.imag)   # return 'Rational(%s, %s)' % (self.real, self.imag)
+                                                               'Rational(%s, %s)' → a string format
+                                                               %s → placeholder for values
+                                                               (self.real, self.imag) → values to replace %s
+
+""" 
+
+
+
+"""
+    # For call to str(). Prints readable form
+    def __str__(self):                                  
+        return 'hi %s + i%s' % (self.real, self.imag)  # return 'hi %s + i%s' % (self.real, self.imag)
+                                     '                     hi %s + i%s' → formatted string , %s placeholders are replaced by:
+                                                                          self.real
+                                                                          self.imag
+
+"""  
+
+
+
+# Driver program to test above
+t = Complex(10, 20)
+ 
+# Same as "print t"
+print(t)
+print (str(t))
+print (repr(t))
+
+
+
+class Complex:
+    def __init__(self, real, imag):
+        self.real = real
+        self.imag = imag
+
+    def __str__(self):
+        return f"{self.real} + i{self.imag}"
+
+    def __repr__(self):
+        return f"Complex({self.real}, {self.imag})"
+
+
+t = Complex(10, 20)
+
+print(t)          # calls __str__
+print(str(t))     # calls __str__  
+
+print(repr(t))    # calls __repr__  # return 'Rational(%s, %s)' % (self.real, self.imag)
+
+
+o/p :- 
+10 + i20
+10 + i20
+Complex(10, 20)
+
+
+___________________________________________________________________________________
+
+
+
+ class Time:
+    def __init__(self, hours, minutes):   
+        self.hours = hours
+        self.minutes = minutes
+
+    def __add__(self, other_time):        
+        # Check if the other_time is a Time object                       #time1 + 5
+                                                                          other_time is 5
+                                                                          isinstance(5, Time) → False
+                                                                          not False → True
+                                                                          TypeError raised
+        if not isinstance(other_time, Time):
+            raise TypeError("Can only add Time objects together")
+
+        # Add the hours and minutes, and handle carryover
+        total_hours = self.hours + other_time.hours
+        total_minutes = self.minutes + other_time.minutes
+
+        if total_minutes >= 60:
+            total_hours += 1
+            total_minutes -= 60
+
+        return Time(total_hours, total_minutes)
+
+    def __str__(self):                    
+        return f"{self.hours:02d}:{self.minutes:02d}"
+
+
+# Example usage:
+time1 = Time(2, 30)
+time2 = Time(1, 45)
+
+result = time1 + time2
+print("Time 1:", time1)
+print("Time 2:", time2)
+print("Time 1 + Time 2:", result)
+
+o/p - Time 1: 02:30
+      Time 2: 01:45
+      Time 1 + Time 2: 04:15
+
+  
+
+____________________________________________________________________________________
+
+
+
+class Time:
+    def __init__(self, hours, minutes, seconds):   
+        self.hours = hours
+        self.minutes = minutes
+        self.seconds = seconds
+
+    def __add__(self, other_time):                  
+        # Check if the other_time is a Time object
+        if not isinstance(other_time, Time):
+            raise TypeError("Can only add Time objects together")
+
+        # Add the hours, minutes, and seconds, and handle carryover
+        total_seconds = self.seconds + other_time.seconds
+        total_minutes = self.minutes + other_time.minutes
+        total_hours = self.hours + other_time.hours
+
+        if total_seconds >= 60:
+            total_minutes += total_seconds // 60
+            total_seconds %= 60
+
+        if total_minutes >= 60:
+            total_hours += total_minutes // 60
+            total_minutes %= 60
+
+        return Time(total_hours, total_minutes, total_seconds)
+
+    def __str__(self):                             
+        return f"{self.hours:02d}:{self.minutes:02d}:{self.seconds:02d}"
+
+
+# Example usage:
+time1 = Time(2, 30, 45)
+time2 = Time(1, 45, 30)
+
+result = time1 + time2
+print("Time 1:", time1)
+print("Time 2:", time2)
+print("Time 1 + Time 2:", result)
+
+
+o/p - 
+Time 1: 02:30:45
+Time 2: 01:45:30
+Time 1 + Time 2: 04:16:15
